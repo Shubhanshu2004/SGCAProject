@@ -4,94 +4,64 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Option C — Bold (Purple/Coral) */
-  --background: #FFF7FB;
-  /* neutral */
-  --foreground: #1F1235;
-  /* text */
-  --card: #FFF7FB;
-  --card-foreground: #1F1235;
-  --popover: #FFF7FB;
-  --popover-foreground: #1F1235;
-  --primary: #7C3AED;
-  /* purple */
-  --primary-foreground: #FFF7FB;
-  --secondary: #5B21B6;
-  /* deep purple */
-  --secondary-foreground: #FFF7FB;
-  --muted: #F3E8FF;
-  --muted-foreground: #5B21B6;
-  --accent: #FB7185;
-  /* coral */
-  --accent-foreground: #1F1235;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFF7FB;
-  --border: #E9D5FF;
-  --input: #FFF7FB;
-  --ring: #C4B5FD;
-  --chart-1: #7C3AED;
-  --chart-2: #5B21B6;
-  --chart-3: #FB7185;
-  --chart-4: #F472B6;
-  --chart-5: #FFD6E7;
-  --radius: 0.625rem;
-  --sidebar: #FFF7FB;
-  --sidebar-foreground: #1F1235;
-  --sidebar-primary: #7C3AED;
-  --sidebar-primary-foreground: #FFF7FB;
-  --sidebar-accent: #FB7185;
-  --sidebar-accent-foreground: #1F1235;
-  --sidebar-border: #E9D5FF;
-  --sidebar-ring: #C4B5FD;
-}
+  /* User-specified Indigo / Slate theme */
+  --primary: #4F46E5;
+  /* Indigo (Tech Blue) */
+  --primary-dark: #4338CA;
+  --secondary: #64748B;
+  /* Slate Gray */
+  --success: #10B981;
+  /* Emerald Green */
+  --warning: #F59E0B;
+  /* Amber */
+  --danger: #EF4444;
+  /* Red */
+  --info: #0EA5E9;
+  /* Sky Blue */
 
-.dark {
-  /* Dark theme for Option C */
-  --background: #1F1235;
-  /* dark purple */
-  --foreground: #FFF7FB;
-  --card: #1F1235;
-  --card-foreground: #FFF7FB;
-  --popover: #1F1235;
-  --popover-foreground: #FFF7FB;
-  --primary: #7C3AED;
-  --primary-foreground: #FFF7FB;
-  --secondary: #5B21B6;
-  --secondary-foreground: #FFF7FB;
-  --muted: #2A143C;
-  --muted-foreground: #C4B5FD;
-  --accent: #FB7185;
-  --accent-foreground: #1F1235;
-  --destructive: #F87171;
-  --destructive-foreground: #1F1235;
-  --border: #2A143C;
-  --input: #2A143C;
-  --ring: #C4B5FD;
-  --chart-1: #C4B5FD;
-  --chart-2: #7C3AED;
-  --chart-3: #FB7185;
-  --chart-4: #F472B6;
-  --chart-5: #FFD6E7;
-  --sidebar: #1F1235;
-  --sidebar-foreground: #FFF7FB;
-  --sidebar-primary: #C4B5FD;
-  --sidebar-primary-foreground: #1F1235;
-  --sidebar-accent: #FB7185;
-  --sidebar-accent-foreground: #FFF7FB;
-  --sidebar-border: #2A143C;
-  --sidebar-ring: #C4B5FD;
-}
+  /* Backgrounds & surfaces */
+  --background: #F8FAFC;
+  /* page background (light) */
+  --background-dark: #0F172A;
+  /* dark background */
+  --card: #FFFFFF;
+  /* card background */
+  --card-foreground: #1E293B;
+  /* text primary */
 
-@theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
+  /* Text */
+  --foreground: #1E293B;
+  /* Text Primary (dark gray) */
+  --muted-foreground: #64748B;
+  /* Text Secondary (medium gray) */
+
+  /* Borders & inputs */
+  --border: #E6EEF8;
+  --input: #FFFFFF;
+  --ring: rgba(79, 70, 229, 0.12);
+
+  /* Status / badges */
+  --pending-bg: #FEF3C7;
+  --pending-text: #92400E;
+  --inrepair-bg: #DBEAFE;
+  --inrepair-text: #1E40AF;
+
+  :root {
+    --primary: #4F46E5;
+    --primary-dark: #4338CA;
+    --secondary: #64748B;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --info: #0EA5E9;
+    --pending-bg: #FEF3C7;
+    --inrepair-bg: #DBEAFE;
+    --resolved-bg: #D1FAE5;
+    --billed-bg: #E0E7FF;
+    --critical-bg: #FEF2F2;
+    --critical-border: #EF4444;
+  }
+
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -131,4 +101,92 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* UI elements */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.18rem 0.5rem;
+  background: linear-gradient(90deg, rgba(252, 231, 243, 0.6), rgba(255, 214, 230, 0.6));
+  color: var(--color-foreground);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.card-elevated {
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 8px 30px rgba(31, 18, 53, 0.06);
+  border: 1px solid var(--color-border);
+}
+
+.input {
+  background: var(--color-input);
+  color: var(--color-foreground);
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  outline: none;
+}
+
+.input:focus {
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+  transform: translateY(-1px);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem .5rem;
+  border-radius: 999px;
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+  font-weight: 600;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-primary-foreground);
+  box-shadow: 0 8px 20px rgba(31, 18, 53, 0.08);
+}
+
+
+/* Design helpers */
+.btn {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 120ms ease;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgba(31, 18, 53, 0.12);
 }

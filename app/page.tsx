@@ -30,6 +30,63 @@ export default function Dashboard() {
         </div>
       </header>
 
+      {/* Hero */}
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid gap-8 lg:grid-cols-2 items-center">
+          <div className="space-y-6">
+            <h2 className="text-4xl lg:text-5xl font-extrabold leading-tight text-foreground">
+              Service Desk Pro — Support, analytics, and cost control
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-xl">
+              Streamline ticket handling, track maintenance costs, and get actionable analytics — all in one lightweight dashboard.
+            </p>
+            <div className="flex items-center gap-4">
+              <a href="#tickets" className="btn">Get Started</a>
+              <a href="#info" className="btn btn-outline">Learn More</a>
+            </div>
+            <div className="mt-4 text-sm text-muted-foreground">Trusted by small teams and enterprises.</div>
+          </div>
+          <div className="flex justify-center lg:justify-end">
+            <img src="/placeholder.jpg" alt="Illustration" className="hero-illustration" />
+          </div>
+        </div>
+      </div>
+
+      {/* Features */}
+      <div className="container mx-auto px-4 py-8">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="card-elevated">
+            <div className="flex items-start gap-4">
+              <div className="feature-icon">📊</div>
+              <div>
+                <h3 className="text-lg font-semibold">Analytics</h3>
+                <p className="text-sm text-muted-foreground mt-1">Real-time metrics, trends, and exportable reports to help you prioritize work.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="card-elevated">
+            <div className="flex items-start gap-4">
+              <div className="feature-icon">🛠️</div>
+              <div>
+                <h3 className="text-lg font-semibold">Ticketing</h3>
+                <p className="text-sm text-muted-foreground mt-1">Create, assign, and track tickets with clear SLA and priority handling.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="card-elevated">
+            <div className="flex items-start gap-4">
+              <div className="feature-icon">💰</div>
+              <div>
+                <h3 className="text-lg font-semibold">Cost Control</h3>
+                <p className="text-sm text-muted-foreground mt-1">Automatic cost calculations and billing controls to prevent revenue loss.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         {/* Analytics Section */}
